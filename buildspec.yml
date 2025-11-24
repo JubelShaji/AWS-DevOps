@@ -1,0 +1,26 @@
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      nodejs: 18
+    commands:
+      - echo "Installing dependencies..."
+      - npm install
+
+  build:
+    commands:
+      - echo "Build complete"
+
+  post_build:
+    commands:
+      - echo "Preparing artifacts for CodeDeploy..."
+      - mkdir -p deployment
+      - cp appspec.yml deployment/
+      - cp -rf scripts deployment/
+      - cp package.json deployment/
+      - cp -rf src deployment/
+
+artifacts:
+  files:
+    - deployment/**/*
